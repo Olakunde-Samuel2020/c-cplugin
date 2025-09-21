@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="header main-header ">
+        <h1>Calorie Calculator</h1> 
+    </div>
+    <div class="calculator">
+       <section class="section">
+            <h1 class="page-number">1</h1>
+            <h1 class="header">Enter your data</h1>
+            <div class="form-group">
+                <div class="gender-buttons">
+                <a href="#" class="female active" data-gender="female">Female</a>
+                <a href="#" class="male" data-gender="male">Male</a>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="dob-container">
+                    <label for="dob-view">Date of birth</label>
+                    <div class="year-display">
+                        <input type="number" name="age" id="dob-view" min="1926" max="2025">
+                    </div>
+                </div>
+                <div class="input-row"><input type="range" class="dob-range" min="1926" max="2025" step="1"></div>
+            </div>
+            <div class="form-group">
+                <div class="height-container">
+                    <label for="H-view">Height</label>
+                    <div class="H-display">
+                        <input type="number" name="Height" id="H-view" min="50" max="250">
+                        <span class="H-unit">cm</span>
+                    </div>
+                </div>
+                <div class="input-row"><input type="range" class="H-range" min="50" max="250" step="1"></div>
+            </div>
+            <div class="form-group">
+                <div class="weight-container">
+                    <label for="W-view">Weight</label>
+                    <div class="W-display">
+                        <input type="number" name="Weight" id="W-view" min="10" max="150">
+                        <span class="W-unit">kg</span>
+                    </div>
+                </div>
+                <div class="input-row"><input type="range" class="W-range" min="10" max="150" step="1"></div>
+            </div>
+            <div class="form-group activity">
+                <label for="activity-select" >Activity</label>
+                <select id="activity-select">
+                    <option value="1.2">Sedentary</option>
+                    <option value="1.375">Light activity</option>
+                    <option value="1.55">Moderate activity</option>
+                    <option value="1.725">Very active</option>
+                    <option value="1.9">Extra active</option>
+                    <option value="1.0">No activity</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <div class="bf-container">
+                    <label for="bf-value">Body fat</label>
+                    <div class="bf-display">
+                        <input type="number" id="bf-value" min="5" max="45">
+                        <span class="bf-unit">%</span>
+                    </div>
+                </div>
+                <div class="input-row"><input type="range" class="bf-range" min="5" max="45" step="0.1" value="20"></div>
+                <div class=" female-body">
+                <div class="body-fat-icons female-icons">
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con1(f).png" alt=""></div>
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con2(f).png" alt=""></div>
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con3(f).png" alt=""></div>
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con4(f).png" alt=""></div>
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con5(f).png" alt=""></div>
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con6(f).png" alt=""></div>
+                    <div class="body-fat-icon"><img class="body-img" src="/asset/1con7(female).png" alt=""></div>
+                </div>
+                </div>
+               <div class=" male-body" >
+                    <div class="body-fat-icons male-icons">
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con1(m).png" alt=""></div>
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con2(m).png" alt=""></div>
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con3(m).png" alt=""></div>
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con4(m).png" alt=""></div>
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con5(m).png" alt=""></div>
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con6(m).png" alt=""></div>
+                        <div class="body-fat-icon"><img class="body-img" src="asset/1con7(m).png" alt=""></div>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="form-group">
+                <div class="measurement-header">
+                    <div class="header-text">
+                        <p>Measurement</p>
+                        <p class="sub-header">optional</p>
+                    </div>
+                    <div class="toggle toggle-m"></div>
+                </div>
+                <p>Waist to hip ratio helps determine body type, fat distribution and potential risks.</p>
+                <div class="measurements-grid">
+                    <div class="measurement-input">
+                        <label for="NC-number">Neck <br>circ.</label>
+                        <div class="NC-value">
+                            <input type="number" name="" id="NC-number" max="34">
+                            <span class="NC-unit">cm</span>
+                        </div>
+                    </div>
+                    <div class="measurement-input">
+                        <label for="WC-number">Waist <br>circ.</label>
+                        <div class="WC-value">
+                            <input type="number" name="" id="WC-number" max="85">
+                            <span class="WC-unit">cm</span>
+                        </div>
+                    </div>
+                    <div class="measurement-input">
+                        <label for="HipC-number">Hip <br>circ.</label>
+                        <div class="HipC-value">
+                            <input type="number" name="" id="HipC-number" max="102">
+                            <span class="HipC-unit">cm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <h1 class="page-number">2</h1>
+            <h1 class="header">Your results</h1>
+            <div class="result">
+                <div class="result-section bm-result-section">
+                    <h3 class="bm-header">Basal metabolism</h3>
+                    
+                </div>
+                <div class="bm-value"><p> input the values here</p> <span>KCAL</span></div>
+                <div class="bm-convertion"><span>=</span> <p> input the values here </p><span>KJ</span> </div>
+            </div>
+            <hr>
+            <div class="result">
+                <div class="result-section BMI-result-section">
+                        <h3 class="BMI-header">BMI Index</h3>
+                    </div>
+                    <div class="BMI-value"></div>
+                    <div class="BMI-range">
+                        <div class="indicator underweight"></div>
+                        <div class="indicator normal"></div>
+                        <div class="indicator overweight"></div>
+                        <div class="indicator obese"></div>
+                        <div class="indicator x-obese"></div>
+                        <div class="indicator xx-obese"></div>
+                    </div>
+                    <div class="result-word"></div> 
+                </div>
+                <hr>
+            <div class="result">
+                <div class="result-section whr-result-section">
+                    <h3 class="whr-header">WHR Index</h3>
+                </div>
+                <div class="whr-layout">
+                    <div class="whr-figure">
+                        <div class="female-figure ">
+                            <img class="whr-img" src="/asset/whr-default(f).png" alt="">
+                        </div>
+                       <div class="male-figure">
+                            <img class="whr-img" src="/asset/whr-default(m).png" alt="">
+                        </div> 
+                    </div>
+                    
+                    <div class="whr-result">
+                        <div class="value">?</div>
+                        <p>First, fill in the circumference of the neck, waist and hips.</p>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div>
+                <a href="#" id="print-result" onclick="printResults()">Print result</a>
+                <div class="print-output" id="print-output" style="display: none;">
+                <h2>Calorie Calculator Results</h2>
+                <div class="print-section">
+                    <h3>Basal Metabolism</h3>
+                    <p><strong>KCAL:</strong> <span id="print-bmr-kcal">N/A</span></p>
+                    <p><strong>KJ:</strong> <span id="print-bmr-kj">N/A</span></p>
+                </div>
+                <div class="print-section">
+                    <h3>BMI Index</h3>
+                    <p><strong>Value:</strong> <span id="print-bmi">N/A</span></p>
+                    <p><strong>Category:</strong> <span id="print-bmi-category">N/A</span></p>
+                </div>
+                <div class="print-section">
+                    <h3>WHR Index</h3>
+                    <p><strong>Value:</strong> <span id="print-whr">?</span></p>
+                    <p><strong>Body Type:</strong> <span id="print-whr-type">N/A</span></p>
+                </div>
+                <div class="print-section">
+                    <h3>Goal & Macros</h3>
+                    <p><strong>Goal:</strong> <span id="print-goal">N/A</span></p>
+                    <p><strong>Calories (KCAL):</strong> <span id="print-kcal">N/A</span></p>
+                    <p><strong>Calories (KJ):</strong> <span id="print-kj">N/A</span></p>
+                    <p><strong>Proteins:</strong> <span id="print-proteins">N/A g (N/A%)</span></p>
+                    <p><strong>Carbs:</strong> <span id="print-carbs">N/A g (N/A%)</span></p>
+                    <p><strong>Fats:</strong> <span id="print-fats">N/A g (N/A%)</span></p>
+                    <p><strong>Fiber:</strong> <span id="print-fiber">N/A g (N/A%)</span></p>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <h1 class="page-number">3</h1>
+            <h1 class="header">Your goal</h1>
+            <div class="form-group">
+                <p class="">I want</p>
+                <div class="goal-buttons">
+                    <a class="lw active">Lose weight</a>
+                    <a class="gm">Gain muscles</a>
+                    <a class="Sf">Stay fit</a>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="tw-ctrl">
+                    <label for="tw-value">Target weight</label>
+                    <div class="tw-output">
+                        <input type="number" name="" id="tw-value" min="10" max="150">
+                    </div>
+                    
+                    <div class="toggle toggle-tw"></div>
+                </div>
+                <div class="input-row"><input type="range" class="tw-range" min="10" max="150" step="1"></div>
+            </div>
+            <div class="recommendation-section">
+                <div class="r-header">Recommended daily calorie intake</div>
+                <div class="recommendation-flex">
+                    <canvas id="pie-chart" width="200" height="200"></canvas>
+                <div class="calorie-value">
+                
+                    <span id="kcal-value"> </span> <span> KCAL</span>
+                    <span>= </span><span id="kj-value"></span> <span>KJ</span>
+                </div>
+                </div>
+                <div class="macros">
+                    <div class="macro-item">
+                        <p style="color: #f44336;">Proteins</p>
+                        <p id="proteins-g"></p>
+                        <p id="proteins-pct"></p>
+                    </div>
+                    <div class="macro-item">
+                        <p style="color: #2196f3;">Carbohydrate</p>
+                        <p id="carbs-g"></p>
+                        <p id="carbs-pct"></p>
+                    </div>
+                    <div class="macro-item">
+                        <p style="color: #ffeb3b;">Fats</p>
+                        <p id="fats-g"></p>
+                        <p id="fats-pct"></p>
+                    </div>
+                    <div class="macro-item">
+                        <p style="color: #4caf50;">Fiber</p>
+                        <p id="fiber-g"></p>
+                        <p id="fiber-pct"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+<script src="./index.js"></script>
+</html>

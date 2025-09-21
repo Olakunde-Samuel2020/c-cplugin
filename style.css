@@ -1,0 +1,646 @@
+/* General reset and base styles */
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    margin: 0;
+    padding: 0.3rem; /* Even smaller padding */
+    line-height: 1.1; /* Tighter line height */
+    font-size: 0.5625rem; /* 9px base for maximum compactness */
+}
+.page-number {
+    position: absolute;
+    top: -1.5rem;
+    left: -0.5rem;
+    background-color: #fff;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    line-height: 2rem;
+    text-align: center;
+    border-radius: 50%; /* Perfect circle */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Shadow with limited spread */
+}
+/* Calculator container */
+.calculator {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Force single row */
+    gap: 0.3rem; /* Smaller gap */
+    padding: 0.3rem; /* Smaller padding */
+    background-size: cover;
+    overflow-x: auto; /* Allow horizontal scrolling */
+}
+
+/* Section styling */
+.section {
+    position: relative;
+    flex: 0 0 180px; /* Smaller fixed width */
+    margin: 0.2rem; /* Smaller margin */
+    padding: 0.8rem 1rem; /* Smaller padding */
+    background: #f5f5f5;
+    border-radius: 0.2rem; /* Smaller radius */
+    min-width: 160px; /* Smaller minimum width */
+    font-size: 0.8rem;
+    
+}
+#print-result{
+    text-decoration: none;
+    color: #4CAF50;
+}
+
+/* Input containers */
+.dob-container,
+.height-container,
+.weight-container,
+.bf-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.2rem; /* Smaller margin */
+}
+
+/* Input displays */
+.year-display,
+.H-display,
+.W-display,
+.bf-display,
+.NC-value,
+.WC-value,
+.HipC-value {
+    display: flex;
+    align-items: center;
+    margin-left: 0; /* No margin */
+    border: 0.5px solid #ccc; /* Thinner border */
+    border-radius: 0.15rem; /* Smaller radius */
+    padding: 0.025rem 0.05rem; /* Minimal padding */
+    gap: 0.035rem; /* Minimal gap */
+    background: transparent;
+}
+
+/* Input fields */
+.year-display input,
+.H-display input,
+.W-display input,
+.bf-display input,
+.NC-value input,
+.WC-value input,
+.HipC-value input,
+.tw-ctrl input {
+    width: 2.5rem; /* Smaller than before, matching DOB */
+    padding: 0.025rem 0.05rem; /* Minimal padding */
+    font-size: 0.5625rem; /* 9px, smaller font */
+    text-align: right;
+    border: none;
+    border-radius: 0.1rem;
+    background: transparent;
+    line-height: 1;
+    height: 0.8rem; /* Explicitly small height */
+}
+.H-unit, .W-unit, .bf-unit, .NC-unit, .WC-unit, .HipC-unit {
+    padding: 0 0.1rem 0 0;
+    color: #666;
+}
+
+.input-row input {
+    width: 100%; /* Full width of container */
+    height: 0.3rem; /* Thin slider */
+    margin: 0.2rem 0;
+    cursor: pointer;
+}
+
+/* Body fat value */
+.bf-value {
+    text-align: center;
+    font-size: 0.5625rem; /* Smaller font */
+}
+
+/* Range input for body fat */
+.bf-container input[type="range"] {
+    width: 100%; /* Full width of container */
+    height: 0.3rem; /* Thin slider */
+    margin: 0.2rem 0;
+    cursor: pointer;
+}
+
+.bf-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: green;
+    border-radius: 50%;
+}
+
+.bf-container input[type="range"]::-moz-range-thumb {
+    width: 0.6rem;
+    height: 0.6rem;
+    background: green;
+    border-radius: 50%;
+}
+.body-fat-icons {
+    display: flex;
+    gap: 0.1rem; /* Smaller gap */
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    overflow-x: auto; /* Allow horizontal scrolling if needed */
+}
+/* Activity dropdown */
+.activity{
+    margin: 0.8rem 0;
+}
+.activity select {
+    width: 100%;
+    padding: 0.2rem; /* Smaller padding */
+    font-size: 0.625rem; /* Smaller font */
+    border: 0.5px solid #ccc; /* Thinner border */
+    border-radius: 0.15rem;
+    background: transparent;
+    margin-top: 1rem;
+}
+
+.activity select:focus {
+    outline: none;
+}
+
+/* Toggle switch */
+.toggle {
+    position: relative;
+    border-radius: 0.8rem; /* Smaller toggle */
+    height: 0.8rem; /* Smaller height */
+    width: 1.6rem; /* Smaller width */
+    background-color: #ccc;
+    box-shadow: 0 0.05rem 0.1rem rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.toggle::before {
+    content: '';
+    position: absolute;
+    height: 0.5rem; /* Smaller knob */
+    width: 0.5rem;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 0.1rem;
+    transform: translateY(-50%);
+    transition: left 0.3s ease-in-out;
+}
+
+.toggle.active::before {
+    left: calc(100% - 0.6rem); /* Adjusted for smaller size */
+}
+
+/* Measurement header */
+.measurement-header, .tw-ctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.2rem; /* Smaller margin */
+}
+
+.header-text {
+    display: flex;
+    gap: 0.3rem; /* Smaller gap */
+    
+    align-items: center;
+    width: 70%;
+}
+
+/* Toggle for measurements and target */
+.toggle-m, .toggle-tw  {
+    position: relative;
+    border-radius: 0.8rem; /* Smaller toggle */
+    height: 0.8rem; /* Smaller height */
+    width: 1.6rem; /* Smaller width */
+    background-color: #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.toggle-m.active, .toggle-tw.active {
+    background-color: green;
+}
+
+/* Measurements grid */
+.measurements-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.1rem;
+    margin-top: 0.1rem;
+    width: 100%; /* Ensure full width */
+    justify-content: space-between; /* Evenly distribute */
+    min-width: 120px; /* Minimum width to prevent wrapping */
+}
+
+/* Measurement inputs */
+.measurement-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto; /* Equal width, flexible growth */
+    min-width: 40px; /* Minimum to prevent collapse */
+    max-width: 50%; /* Limit to prevent overlap with range */
+}
+
+.measurement-input label {
+    text-align: center;
+    font-size: 0.5625rem;
+    margin-bottom: 0.05rem;
+    color: #333;
+}
+
+
+/* Range thumb styling (removed stray 'i') */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    background: white;
+    border: 2px solid #689f38;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    background: white;
+    border: 2px solid #689f38;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    background: #ccc;
+    height: 0.3rem;
+    border-radius: 0.15rem;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 0.3rem;
+    background: #ccc;
+    border-radius: 0.15rem;
+}
+
+input[type="range"]::-moz-range-track {
+    height: 0.3rem;
+    background: #ccc;
+    border-radius: 0.15rem;
+}
+
+/* section 2 */
+.header{
+    text-align: center;
+}
+.result-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.1rem; /* Smaller margin */
+}
+.bm-value{
+    margin-top: -1.5rem;
+    display: flex;
+    gap: 0.3rem; /* Smaller gap */
+    align-items: center;
+    justify-content: center;
+}
+ .bm-convertion{
+    margin-top: -2rem;
+    display: flex;
+    gap: 0.1rem; /* Smaller gap */
+    align-items: center;
+    justify-content: center;
+}
+.bm-value p, .bm-value span {
+    font-size: 1.5rem; /* Smaller font */
+    font-weight: bolder;
+}
+
+.bm-convertion p, .bm-convertion span {
+    font-size: 1rem; /* Smaller font */
+    font-weight: bold;
+}
+.BMI-value{
+    font-size: 1.5rem; /* Smaller font */
+    font-weight: bolder;
+    text-align: center;
+    margin-top: -0.3rem;
+}
+.BMI-range{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.1rem; /* Smaller gap */
+    margin-top: 0.8rem; /* Smaller margin */
+}
+
+.indicator{
+    flex: 1;
+    width: 0.8rem;
+    height: 0.5rem; /* Thinner indicator */
+    border-radius: 0.3rem; /* Smaller radius */
+    }
+.result-word{
+    text-align: center;
+    font-size: 0.8rem;
+    margin: 0.8rem 0;
+}
+
+.whr-layout{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0.1rem; /* Smaller gap */
+}
+.whr-figure img{
+    height: 80px;
+    width: 60px;
+}
+.whr-result{
+    width:60%;
+}
+.whr-result div , .whr-result p{
+    font-size: 0.8rem;
+}
+/* third section */
+.goal-buttons, .gender-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #ccc;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+.gender-buttons a{
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+}
+.goal-buttons{
+    gap: 0.6rem;
+}
+.goal-buttons a{
+    font-size: 0.7rem;
+    text-align: center;
+}
+.goal-buttons a.active, .gender-buttons a.active{
+    background:white;
+    color:#4CAF50;
+    padding: 0.3rem;
+    border-radius:1rem;
+    
+}
+.input-row{
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+}
+.tw-output{
+    border: 1px solid #ccc; /* Thinner border */
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+}
+.tw-output span{
+    padding: 0.2rem 0.5rem 0.2rem 0.2rem;
+}
+.r-header{
+    margin-bottom: 1rem;
+}
+.calorie-value{
+    font-size: 0.8rem;
+}
+.pie-chart {
+    width: 2.5rem; /* Smaller size */
+    height: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.5625rem; /* Smaller font */
+    text-align: center;
+    padding: 1rem 0.3rem; /* Smaller padding */
+}
+.calorie-value{
+    display: flex;
+    flex-direction: column;
+    font-size: 0.5625rem;
+    line-height: 1.1;
+    text-align: center;
+}
+#pie-chart {
+    max-width: 50px;
+    max-height: 50px;
+    margin: 0 auto;
+}
+
+.macro-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.5625rem;
+    margin-bottom: 0.2rem;
+}
+
+.macro-item p:last-child {
+    text-align: right;
+    min-width: 2rem;
+}
+.macros {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+}
+/* Space between sections */
+.calculator .section {
+    padding: 1rem; /* Increased padding for space */
+    margin-bottom: 1rem; /* Space between sections */
+}
+
+/* Slider and thumb alignment */
+.input-row input[type="range"] {
+    display: block;
+    margin: 0 auto; /* Center slider */
+    height: 0.3rem;
+    background: #ccc;
+    border-radius: 0.15rem;
+    -webkit-appearance: none;
+}
+
+.input-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: white;
+    border: 2px solid #689f38; /* White with green borders */
+    border-radius: 50%;
+    cursor: pointer;
+    margin-top: -0.25rem; /* Align thumb to middle */
+}
+
+.input-row input[type="range"]::-moz-range-thumb {
+    width: 0.8rem;
+    height: 0.8rem;
+    background: white;
+    border: 2px solid #689f38;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Macro section styling */
+.macro-item {
+    font-size: 0.75rem; /* Legible font size */
+    margin: 0.2rem 0; /* Spacing for legibility */
+}
+
+/* KCAL and KJ sizing */
+.calorie-value span:first-child {
+    font-size: 1.2rem; /* Bigger KCAL */
+}
+.calorie-value span:nth-child(4) {
+    font-size: 1rem; /* Smaller KJ */
+}
+ .gender-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ccc;
+    gap:1rem;
+    height:fit-content;
+    width:fit-content;
+    border-radius: 1rem;
+    margin:auto;
+    margin-bottom:1rem;
+ }
+ .gender-buttons a.active{
+    padding:0;
+ }
+.gender-buttons a {
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    cursor: pointer;
+}
+.bf-img{
+    height: 2.6rem;
+    width: auto;
+   
+}
+.gender-buttons a.active {
+    background: white ;
+    color: #689f38;
+    border-radius: 1rem;
+    border-color: white;
+    width: fit-content;
+    padding: 0.3rem 0.6rem; /* No padding change */
+    box-shadow: 0 0 0.5rem rgba(104,159,56,0.5); /* Enhanced active feedback */
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Target weight kg hide when off */
+.tw-ctrl .H-unit { /* Assuming .H-unit for kg */
+    display: inline-block; /* Hide/show with toggle */
+}
+
+/* White background filling gap for target weight */
+.tw-ctrl {
+    background: transparent; /* Fill gap with white */
+    padding: 0; /* Remove padding */
+}
+
+.calculator .section {
+    padding: 1rem;
+    margin-bottom: 1.5rem; /* Increased space */
+}
+
+/* Print-specific styles */
+@media print {
+    body {
+        padding: 0;
+        font-size: 12pt;
+    }
+    .calculator, .section, .print-output {
+        display: block !important;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+    .print-output {
+        display: block;
+        page-break-inside: avoid;
+    }
+    .print-section {
+        margin-bottom: 1rem;
+        border-bottom: 1pt solid #ccc;
+        padding-bottom: 1rem;
+    }
+    .print-section h3 {
+        font-size: 14pt;
+        margin: 0 0 0.5rem;
+    }
+    .print-section p {
+        margin: 0.25rem 0;
+        font-size: 10pt;
+    }
+    .print-section strong {
+        font-weight: bold;
+        color: #333;
+    }
+    /* Hide non-print elements */
+    .page-number, .form-group, .input-row, .toggle, .body-fat-icons, .whr-layout, .goal-buttons, .gender-buttons, #print-result {
+        display: none !important;
+    }
+    /* Ensure chart is excluded */
+    #pie-chart {
+        display: none;
+    }
+}
+/* Non-print styles (ensure print-output is hidden) */
+.print-output {
+    display: none;
+    background: #fff;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    margin-top: 1rem;
+}
+
+
+
+
+.female-body,
+.male-body,
+.female-figure,
+.male-figure {
+  display: none;   /* default hidden */
+}
+
+.female-body.active,
+.female-figure.whr-img.active {
+  display: flex;   /* or block depending on element */
+}
+
+.male-body.active,
+.male-figure.whr-img.active {
+  display: flex;
+}
+
+.female-body .female-icons img,
+.male-body .male-icons img {
+    height: 2.5rem;
+    width: auto;
+}
+.body-fat,
+ .female-figure{
+  display: none;
+}
+
+.body-fat.active,
+.male-figure.active {
+  display: flex; /* or block depending on layout */
+}
